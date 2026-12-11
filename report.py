@@ -63,6 +63,13 @@ def total_cost_description(simulation_results):
         result += f"| {name} |" \
                   f" {FORMAT.format(round(details['average data']['total down time due to release'] / 60, 2))} |" \
                   f" {FORMAT.format(round(details['average data']['total down time due to troubles'] / 60, 2))} |\n"
+
+    result += "\n#### Idle time due to waiting for clarification:\n"
+    result += "| Simulation | Hours |\n"
+    result += "| --- | --- |\n"
+    for name, details in simulation_results.items():
+        result += f"| {name} | {FORMAT.format(round(details['average data']['total blocked time'] / 60, 2))} |\n"
+
     return result
 
 def total_balance(simulation_results):

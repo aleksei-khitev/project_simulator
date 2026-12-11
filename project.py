@@ -31,6 +31,7 @@ class Project:
 		self.salary_spent_on_non_profit_activities = 0
 		self.total_downtime = 0
 		self.total_down_time_cost = 0
+		self.total_blocked_time = 0
 
 	def __append_time_spent_at_iteration(self, project_iteration):
 		self.total_time_spent_on_working_with_feature += project_iteration.time_spent_on_working_with_feature()
@@ -64,6 +65,7 @@ class Project:
 			self.salary_spent_on_profit_activities += project_iteration.salary_spent_on_profit_activities()
 			self.total_downtime += project_iteration.downtime()
 			self.total_down_time_cost += project_iteration.downtime_cost()
+			self.total_blocked_time += project_iteration.blocked_minutes
 			self.__append_time_spent_at_iteration(project_iteration)
 			self.__append_troubles(project_iteration)
 

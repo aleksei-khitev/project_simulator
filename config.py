@@ -104,6 +104,12 @@ TASK_ESTIMATION_FAILURE = {
     "overtime_hours": 6.0   # среднее доп. время на сорванную задачу (часы)
 }
 
+TASK_DETAILS_CLARIFICATION_FAILURE = {
+    "probability": 0.2,       # вероятность необходимости уточнений
+    "clarification_hours": 1.5,  # среднее время на уточнения (часы)
+    "blocked_hours": 0.5      # среднее время блокировки (часы)
+}
+
 RELEASE_INVOLMENT_ROLES = [SOFTWARE_ENGINEER, QA_ENGINEER, SYSTEM_ENGINEER, PROJECT_MANAGER]
 RELEASE_CADENCE_IN_ITERATIONS = round(WORKING_DAYS_IN_SPAIN / (4 * ITERATION_IN_WORKING_DAYS), 0)
 RELEASE_TIME_IN_MINUTES = 16 * 60

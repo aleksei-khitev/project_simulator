@@ -28,6 +28,7 @@ def launch_simulations(simulation_count):
         "total down time due to release": [],
         "total down time": [],
         "total down time cost": [],
+        "total blocked time": [],
         "total cost": []
     }
 
@@ -59,6 +60,7 @@ def launch_simulations(simulation_count):
         accumulated_data["total down time due to release"].append(project.total_down_time_due_to_release)
         accumulated_data["total down time"].append(project.total_downtime)
         accumulated_data["total down time cost"].append(project.total_down_time_cost)
+        accumulated_data["total blocked time"].append(project.total_blocked_time)
 
         accumulated_data["total cost"].append(project.total_cost)
 

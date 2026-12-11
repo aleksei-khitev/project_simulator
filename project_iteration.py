@@ -22,6 +22,7 @@ class ProjectIteration():
 		self.down_time_due_to_release = 0
 		self.salary_spent_on_release = 0
 		self.overtime_minutes = 0
+		self.blocked_minutes = 0
 
 	def __play_meetings(self):
 		for name, details in REGULAR_MEETINGS.items():
@@ -87,7 +88,7 @@ class ProjectIteration():
 		return self.salary_spent_on_profit_activities() + self.salary_spent_on_non_profit_activities() + self.downtime_cost()
 
 	def __play_task_estimation_failures(self):
-		"""Обрабатывает срыв сроков задач"""
+		"""Обрабатывает срыв сроков задач и несвоевременные уточнения"""
 		task_hours = (self.time_spent_on_working_with_feature() + 
 					  self.time_spent_on_defect_fixing() + 
 					  self.time_spent_on_technical_depth_fixing()) / 60
@@ -95,7 +96,12 @@ class ProjectIteration():
 		
 		failed_tasks = sum(1 for _ in range(tasks_count)
 						   if random.uniform(0, 1) < TASK_ESTIMATION_FAILURE["probability"])
-		self.overtime_minutes = failed_tasks * TASK_ESTIMATION_FAILURE["overtime_hours"] * 60
+		self.overtime_minutes += failed_tasks * TASK_ESTIMATION_FAILURE["overtime_hours"] * 60
+		
+		clarification_failures = sum(1 for _ in range(tasks_count)
+						   			 if random.uniform(0, 1) < TASK_DETAILS_CLARIFICATION_FAILURE["probability"])
+		self.overtime_minutes += clarification_failures * TASK_DETAILS_CLARIFICATION_FAILURE["clarification_hours"] * 60
+		self.blocked_minutes += clarification_failures * TASK_DETAILS_CLARIFICATION_FAILURE["blocked_hours"] * 60
 
 	def play(self):
 		self.__play_meetings()
