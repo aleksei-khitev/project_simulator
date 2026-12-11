@@ -143,6 +143,6 @@ simulation_results['IT-Org: All Together'] = {
 }
 
 report = prepare_report(simulation_results, simulation_count)
-f = open("generated_reports/report.md", "w")
+f = open("generated_reports/report.md", "w", encoding="utf-8")
 f.write(report)
 f.close()

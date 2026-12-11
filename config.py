@@ -115,6 +115,14 @@ CONTEXT_SWITCHING = {
     "minutes_per_switch": 15    # среднее время на переключение контекста (минуты)
 }
 
+# Условные стоимости для расчёта прибыли
+CONDITIONAL_VALUES = {
+    "revenue_per_feature_day": 150_000,     # R_f/d - условный доход за день разработки фичи
+    "revenue_per_defect_fix_day": 100_000,  # R_df/d - условный доход за день исправления дефекта
+    "revenue_per_tech_depth_day": 50_000,   # R_tdf/d - условный доход за день улучшения тех. долга
+    "other_costs": 2_000_000                # C_others - прочие условные расходы (аренда, лицензии и пр.)
+}
+
 RELEASE_INVOLMENT_ROLES = [SOFTWARE_ENGINEER, QA_ENGINEER, SYSTEM_ENGINEER, PROJECT_MANAGER]
 RELEASE_CADENCE_IN_ITERATIONS = round(WORKING_DAYS_IN_SPAIN / (4 * ITERATION_IN_WORKING_DAYS), 0)
 RELEASE_TIME_IN_MINUTES = 16 * 60

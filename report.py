@@ -11,12 +11,49 @@ FORMAT = "{:,}"
 def total_formula(simulation_results):
     result = ""
     for name,details in simulation_results.items():
+        feature_days = round(details['average data']['total time spent on working with feature'] / (60 * 8), 2)
+        defect_days = round(details['average data']['total time spent on defect fixing'] / (60 * 8), 2)
+        tech_depth_days = round(details['average data']['total time spent on technical depth fixing'] / (60 * 8), 2)
+        total_cost = round(details['average data']['total cost'], 2)
         result += f"**{name}**<br/>"
-        result += f"$$\n{FORMAT.format(round(details['average data']['total time spent on working with feature'] / (60 * 8), 2))}*R_{{f/d}} " \
-               f"+ {FORMAT.format(round(details['average data']['total time spent on defect fixing'] / (60 * 8), 2))}*R_{{df/d}} " \
-               f"+ {FORMAT.format(round(details['average data']['total time spent on technical depth fixing'] / (60 * 8), 2))}*P_{{tdf/d}} " \
-                f"- {FORMAT.format(round(details['average data']['total cost']), 2)} - C_{{others}}\n$$<br/>"
+        result += f"$$\n{FORMAT.format(feature_days)}*R_{{f/d}} " \
+               f"+ {FORMAT.format(defect_days)}*R_{{df/d}} " \
+               f"+ {FORMAT.format(tech_depth_days)}*P_{{tdf/d}} " \
+               f"- {FORMAT.format(total_cost)} - C_{{others}}\n$$<br/>"
     return result
+
+
+def total_calculated(simulation_results):
+    R_f = CONDITIONAL_VALUES["revenue_per_feature_day"]
+    R_df = CONDITIONAL_VALUES["revenue_per_defect_fix_day"]
+    R_tdf = CONDITIONAL_VALUES["revenue_per_tech_depth_day"]
+    C_others = CONDITIONAL_VALUES["other_costs"]
+    
+    # Рассчитать прибыль для всех сценариев
+    profits = {}
+    for name, details in simulation_results.items():
+        feature_days = details['average data']['total time spent on working with feature'] / (60 * 8)
+        defect_days = details['average data']['total time spent on defect fixing'] / (60 * 8)
+        tech_depth_days = details['average data']['total time spent on technical depth fixing'] / (60 * 8)
+        total_cost = details['average data']['total cost']
+        profits[name] = feature_days * R_f + defect_days * R_df + tech_depth_days * R_tdf - total_cost - C_others
+    
+    base_profit = profits.get("Base Example", 0)
+    
+    result = "### Calculated Profit (with conditional values)\n"
+    result += f"При условных значениях: R<sub>f/d</sub> = {FORMAT.format(R_f)}₽, R<sub>df/d</sub> = {FORMAT.format(R_df)}₽, "
+    result += f"R<sub>tdf/d</sub> = {FORMAT.format(R_tdf)}₽, C<sub>others</sub> = {FORMAT.format(C_others)}₽\n\n"
+    result += "| Simulation | Profit | Change vs Base |\n"
+    result += "| --- | --- | --- |\n"
+    for name, profit in profits.items():
+        if name == "Base Example":
+            result += f"| {name} | {FORMAT.format(round(profit))}₽ | — |\n"
+        else:
+            change = profit - base_profit
+            change_pct = round((change / base_profit) * 100, 1) if base_profit != 0 else 0
+            sign = "+" if change >= 0 else ""
+            result += f"| {name} | {FORMAT.format(round(profit))}₽ | {sign}{FORMAT.format(round(change))}₽ ({sign}{change_pct}%) |\n"
+    return result + "\n"
 
 
 def abbreviations_description():
@@ -74,6 +111,7 @@ def total_cost_description(simulation_results):
 
 def total_balance(simulation_results):
     result = f"{total_formula(simulation_results)}\n"
+    result += total_calculated(simulation_results)
     result += abbreviations_description()
     result += total_cost_description(simulation_results) + "\n"
     return result
