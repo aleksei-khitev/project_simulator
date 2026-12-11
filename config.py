@@ -100,12 +100,12 @@ TASK_ESTIMATION = {
 }
 
 TASK_ESTIMATION_FAILURE = {
-    "probability": 0.3,     # вероятность срыва срока на задачу
+    "probability": 0.5,     # вероятность срыва срока на задачу
     "overtime_hours": 6.0   # среднее доп. время на сорванную задачу (часы)
 }
 
 TASK_DETAILS_CLARIFICATION_FAILURE = {
-    "probability": 0.2,       # вероятность необходимости уточнений
+    "probability": 0.3,       # вероятность необходимости уточнений
     "clarification_hours": 1.5,  # среднее время на уточнения (часы)
     "blocked_hours": 0.5      # среднее время блокировки (часы)
 }

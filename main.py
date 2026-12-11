@@ -87,38 +87,57 @@ simulation_results['Base Example'] = {
     "average troubles": average_troubles
 }
 
-# With IT Org
+# IT-Org: KPI-1 - Reduced daily meeting time
 REGULAR_MEETINGS["daily"]["time"] = 15
-PROFIT_ACTIVITIES['Feature']['quota'] = 0.6
-PROFIT_ACTIVITIES['Defect Fixing']['quota'] = 0.3
 average_data, average_troubles = launch_simulations(simulation_count)
-simulation_results['With IT Org'] = {
+simulation_results['IT-Org: KPI-1'] = {
     "average data": average_data,
     "average troubles": average_troubles
 }
 
-# With Monitoring
+# Reset to base
 REGULAR_MEETINGS["daily"]["time"] = 25
-PROFIT_ACTIVITIES['Feature']['quota'] = 0.4
-PROFIT_ACTIVITIES['Defect Fixing']['quota'] = 0.5
-TROUBLES["Service errors because of lack of server's disk space"]["probability"] = 0
-TROUBLES["Error because of some service down in the chain of invocations"]["time to find out root cause"]["time"] = 0
-TROUBLES["Error because of some service down in the chain of invocations"]["time to recover"]["roles"] = [SYSTEM_ENGINEER, QA_ENGINEER]
+
+# IT-Org: KPI-2 - Improved estimation accuracy
+TASK_ESTIMATION_FAILURE["probability"] = 0.25
 average_data, average_troubles = launch_simulations(simulation_count)
-simulation_results['With Monitoring'] = {
+simulation_results['IT-Org: KPI-2'] = {
     "average data": average_data,
     "average troubles": average_troubles
 }
 
-# All Improvements
-REGULAR_MEETINGS["daily"]["time"] = 15
-PROFIT_ACTIVITIES['Feature']['quota'] = 0.6
-PROFIT_ACTIVITIES['Defect Fixing']['quota'] = 0.3
-TROUBLES["Service errors because of lack of server's disk space"]["probability"] = 0
-TROUBLES["Error because of some service down in the chain of invocations"]["time to find out root cause"]["time"] = 0
-TROUBLES["Error because of some service down in the chain of invocations"]["time to recover"]["roles"] = [SYSTEM_ENGINEER, QA_ENGINEER]
+# Reset to base
+TASK_ESTIMATION_FAILURE["probability"] = 0.5
+
+# IT-Org: KPI-3 - Better task details clarification
+TASK_DETAILS_CLARIFICATION_FAILURE["probability"] = 0.15
 average_data, average_troubles = launch_simulations(simulation_count)
-simulation_results['All Improvements'] = {
+simulation_results['IT-Org: KPI-3'] = {
+    "average data": average_data,
+    "average troubles": average_troubles
+}
+
+# Reset to base
+TASK_DETAILS_CLARIFICATION_FAILURE["probability"] = 0.3
+
+# IT-Org: KPI-4 - Less context switching overhead
+CONTEXT_SWITCHING["minutes_per_switch"] = 5
+average_data, average_troubles = launch_simulations(simulation_count)
+simulation_results['IT-Org: KPI-4'] = {
+    "average data": average_data,
+    "average troubles": average_troubles
+}
+
+# Reset to base
+CONTEXT_SWITCHING["minutes_per_switch"] = 15
+
+# IT-Org: All Together
+REGULAR_MEETINGS["daily"]["time"] = 15
+TASK_ESTIMATION_FAILURE["probability"] = 0.25
+TASK_DETAILS_CLARIFICATION_FAILURE["probability"] = 0.15
+CONTEXT_SWITCHING["minutes_per_switch"] = 5
+average_data, average_troubles = launch_simulations(simulation_count)
+simulation_results['IT-Org: All Together'] = {
     "average data": average_data,
     "average troubles": average_troubles
 }
