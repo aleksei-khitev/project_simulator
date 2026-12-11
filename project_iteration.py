@@ -103,8 +103,14 @@ class ProjectIteration():
 		self.overtime_minutes += clarification_failures * TASK_DETAILS_CLARIFICATION_FAILURE["clarification_hours"] * 60
 		self.blocked_minutes += clarification_failures * TASK_DETAILS_CLARIFICATION_FAILURE["blocked_hours"] * 60
 
+	def __play_context_switching(self):
+		"""Обрабатывает переключение контекста между задачами"""
+		switches_per_iteration = CONTEXT_SWITCHING["switches_per_day"] * ITERATION_IN_WORKING_DAYS
+		self.overtime_minutes += switches_per_iteration * CONTEXT_SWITCHING["minutes_per_switch"]
+
 	def play(self):
 		self.__play_meetings()
 		self.__play_troubles()
 		self.__play_release()
 		self.__play_task_estimation_failures()
+		self.__play_context_switching()

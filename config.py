@@ -110,6 +110,11 @@ TASK_DETAILS_CLARIFICATION_FAILURE = {
     "blocked_hours": 0.5      # среднее время блокировки (часы)
 }
 
+CONTEXT_SWITCHING = {
+    "switches_per_day": 2,      # среднее число переключений между задачами в день
+    "minutes_per_switch": 15    # среднее время на переключение контекста (минуты)
+}
+
 RELEASE_INVOLMENT_ROLES = [SOFTWARE_ENGINEER, QA_ENGINEER, SYSTEM_ENGINEER, PROJECT_MANAGER]
 RELEASE_CADENCE_IN_ITERATIONS = round(WORKING_DAYS_IN_SPAIN / (4 * ITERATION_IN_WORKING_DAYS), 0)
 RELEASE_TIME_IN_MINUTES = 16 * 60
