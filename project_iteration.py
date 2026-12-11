@@ -21,11 +21,11 @@ class ProjectIteration():
 		self.time_spent_on_release = 0
 		self.down_time_due_to_release = 0
 		self.salary_spent_on_release = 0
+		self.overtime_minutes = 0
 
 	def __play_meetings(self):
 		for name, details in REGULAR_MEETINGS.items():
 			if self.iteration_number > 0 and self.iteration_number % details["cadence"] == 0:
-				print(name)
 				self.salary_spent_on_meetings += self.team.regular_meetings_involvement_team_salary[name]
 				self.meetings_at_iteretion.append(name)
 				self.time_spent_on_meetings += details["time"]
@@ -56,7 +56,8 @@ class ProjectIteration():
 		return self.time_spent_on_meetings + self.time_spent_on_troubleshooting + self.time_spent_on_release
 
 	def time_spent_on_profit_activities(self):
-		return ITERATION_IN_MINUTES - self.time_spent_on_non_profit_activities()
+		profit_time = ITERATION_IN_MINUTES - self.time_spent_on_non_profit_activities()
+		return max(0, profit_time - self.overtime_minutes)
 
 	def time_spent_on_working_with_feature(self):
 		return self.time_spent_on_profit_activities() * PROFIT_ACTIVITIES['Feature']['quota']
@@ -85,7 +86,19 @@ class ProjectIteration():
 	def total_cost(self):
 		return self.salary_spent_on_profit_activities() + self.salary_spent_on_non_profit_activities() + self.downtime_cost()
 
+	def __play_task_estimation_failures(self):
+		"""Обрабатывает срыв сроков задач"""
+		task_hours = (self.time_spent_on_working_with_feature() + 
+					  self.time_spent_on_defect_fixing() + 
+					  self.time_spent_on_technical_depth_fixing()) / 60
+		tasks_count = int(task_hours / TASK_ESTIMATION["avg_task_hours"])
+		
+		failed_tasks = sum(1 for _ in range(tasks_count)
+						   if random.uniform(0, 1) < TASK_ESTIMATION_FAILURE["probability"])
+		self.overtime_minutes = failed_tasks * TASK_ESTIMATION_FAILURE["overtime_hours"] * 60
+
 	def play(self):
 		self.__play_meetings()
 		self.__play_troubles()
 		self.__play_release()
+		self.__play_task_estimation_failures()

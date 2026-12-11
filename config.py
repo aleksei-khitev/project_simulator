@@ -4,22 +4,22 @@ Project Simulator is free software: you can redistribute it and/or modify it und
 Project Simulator is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 You should have received a copy of the GNU General Public License along with this program. If not, see <https://www.gnu.org/licenses/>.
 """
-PROJECT_MANAGER = "Project Manager"
-BUSINESS_ANALYST = "Business Analyst"
-QA_ENGINEER = "QA Engineer"
-SOFTWARE_ENGINEER = "Software Engineers"
-SYSTEM_ENGINEER = "System Engineer"
+PROJECT_MANAGER = "Менеджер проекта"
+BUSINESS_ANALYST = "Бизнес-аналитик"
+QA_ENGINEER = "Инженер по тестированию"
+SOFTWARE_ENGINEER = "Java-разработчик"
+SYSTEM_ENGINEER = "DevOps-инженер"
 
 RUBLE_PER_EUR = 74.12
 WORKING_DAYS_IN_SPAIN = 250
 WORKING_DAYS_IN_RUSSIAN = 247
 
 SALARY_PER_MONTH = {
-	PROJECT_MANAGER: 3240,
-	BUSINESS_ANALYST: 2640,
-	QA_ENGINEER: 2320,
-	SOFTWARE_ENGINEER: 107_000 / RUBLE_PER_EUR,
-	SYSTEM_ENGINEER: 2280
+	PROJECT_MANAGER: 200_000,
+	BUSINESS_ANALYST: 149_500,
+	QA_ENGINEER: 117_000,
+	SOFTWARE_ENGINEER: 290_000,
+	SYSTEM_ENGINEER: 250_000
 }
 
 TEAM = {
@@ -31,11 +31,11 @@ TEAM = {
 }
 
 TEAM_WORKING_DAYS = {
-	PROJECT_MANAGER: WORKING_DAYS_IN_SPAIN,
-	BUSINESS_ANALYST: WORKING_DAYS_IN_SPAIN,
-	QA_ENGINEER: WORKING_DAYS_IN_SPAIN,
+	PROJECT_MANAGER: WORKING_DAYS_IN_RUSSIAN,
+	BUSINESS_ANALYST: WORKING_DAYS_IN_RUSSIAN,
+	QA_ENGINEER: WORKING_DAYS_IN_RUSSIAN,
 	SOFTWARE_ENGINEER: WORKING_DAYS_IN_RUSSIAN,
-	SYSTEM_ENGINEER: WORKING_DAYS_IN_SPAIN
+	SYSTEM_ENGINEER: WORKING_DAYS_IN_RUSSIAN
 }
 
 ITERATION_IN_WORKING_DAYS = 10
@@ -44,7 +44,7 @@ ITERATION_IN_MINUTES = ITERATION_IN_WORKING_DAYS * 8 * 60
 REGULAR_MEETINGS = {
 	"retro": {
 		"cadence": 1,
-		"time": 60,
+		"time": 33,
 		"count per iteration": 1,
 		"roles": [SOFTWARE_ENGINEER, QA_ENGINEER, BUSINESS_ANALYST, SYSTEM_ENGINEER, PROJECT_MANAGER]
 	},
@@ -93,6 +93,15 @@ PROFIT_ACTIVITIES = {
 		"quota": 0.1,
 		"roles": [SOFTWARE_ENGINEER, QA_ENGINEER, PROJECT_MANAGER]
 	},
+}
+
+TASK_ESTIMATION = {
+    "avg_task_hours": 24.0  # среднее время на задачу (часы)
+}
+
+TASK_ESTIMATION_FAILURE = {
+    "probability": 0.3,     # вероятность срыва срока на задачу
+    "overtime_hours": 6.0   # среднее доп. время на сорванную задачу (часы)
 }
 
 RELEASE_INVOLMENT_ROLES = [SOFTWARE_ENGINEER, QA_ENGINEER, SYSTEM_ENGINEER, PROJECT_MANAGER]

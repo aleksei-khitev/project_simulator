@@ -60,8 +60,9 @@ class Team():
 
     def __init_trouble_shooting_team_cost(self):
         for trouble, descr in TROUBLES.items():
+            self.trouble_shooting_team_salary[trouble] = 0
             for role in descr["time to find out root cause"]["roles"]:
-                self.trouble_shooting_team_salary[trouble] = self.team_salaries_per_minute[role]\
+                self.trouble_shooting_team_salary[trouble] += self.team_salaries_per_minute[role]\
                                                              * int(descr["time to find out root cause"]["time"])
             for role in descr["time to recover"]["roles"]:
                 self.trouble_shooting_team_salary[trouble] += self.team_salaries_per_minute[role] \
